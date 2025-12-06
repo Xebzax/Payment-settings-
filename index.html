@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Admin – Payment Settings | mngti apple ke</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Poppins:wght@600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --primary:#0B5FFF;
+      --muted:#6B7280;
+      --dark:#111827;
+      --border:#e5e7eb;
+      --bg:#ffffff;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter;background:var(--bg);color:var(--dark)}
+
+    /* header + logo */
+    header{
+      display:flex;align-items:center;justify-content:space-between;
+      padding:18px 28px;background:#fff;border-bottom:1px solid var(--border);
+    }
+    .brand{display:flex;align-items:center;gap:14px}
+    .logo-mark{
+      width:44px;height:44px;background:var(--dark);
+      border-radius:8px;display:flex;align-items:center;justify-content:center;
+    }
+    .wordmark{display:flex;flex-direction:column;line-height:1}
+    .wordmark .name{
+      font-family:Poppins;font-weight:600;font-size:18px;color:var(--dark)
+    }
+    .wordmark .sub{font-size:12px;color:var(--muted);margin-top:2px}
+
+    nav{display:flex;gap:18px;font-size:15px}
+    nav a{text-decoration:none;color:var(--dark)}
+
+    /* layout */
+    .container{display:flex;min-height:calc(100vh - 72px)}
+    .sidebar{
+      width:250px;background:#fff;border-right:1px solid var(--border);
+      padding:22px 18px;
+    }
+    .menu a{
+      display:block;padding:12px;border-radius:8px;
+      text-decoration:none;color:var(--dark);margin-bottom:8px;
+    }
+    .menu a.active{background:#eef4ff;color:var(--primary);font-weight:600}
+
+    main{flex:1;padding:32px;max-width:1100px;margin:auto}
+    h1{font-family:Poppins;font-size:22px;margin-bottom:20px}
+
+    /* cards */
+    .card{
+      background:#fff;border:1px solid var(--border);
+      border-radius:12px;padding:20px;margin-bottom:22px;
+    }
+    h2{
+      font-family:Poppins;font-size:16px;margin:0 0 14px;
+    }
+
+    label{font-weight:600;display:block;margin-bottom:8px}
+    input, select{
+      width:100%;padding:12px;border-radius:10px;
+      border:1px solid #d1d5db;margin-bottom:14px;font-size:15px;
+    }
+
+    .checkbox{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+
+    .btn{
+      padding:12px 18px;background:var(--primary);
+      border-radius:10px;color:#fff;text-decoration:none;
+      font-weight:600;border:none;cursor:pointer;
+    }
+
+    @media(max-width:880px){
+      .container{flex-direction:column}
+      .sidebar{width:100%;border-right:none;border-bottom:1px solid var(--border)}
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="logo-mark">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+        <path d="M16.5 7.5C16.5 9.15685 15.1569 10.5 13.5 10.5C13.5 8.84315 14.8431 7.5 16.5 7.5Z" fill="#fff"/>
+        <path d="M12 18C9.23858 18 7 15.7614 7 13C7 11.5 7.8 9.8 9.2 8.9C10.1 8.36 11.05 8.1 12 8.1C12.95 8.1 13.9 8.36 14.8 8.9C16.2 9.8 17 11.5 17 13C17 15.7614 14.7614 18 12 18Z" fill="#fff"/>
+      </svg>
+    </div>
+
+    <div class="wordmark">
+      <div class="name">mngti <span style="color:var(--primary)">apple</span> <span style="color:var(--muted)">ke</span></div>
+      <div class="sub">mngtiappleke.com</div>
+    </div>
+  </div>
+
+  <nav>
+    <a href="#">Dashboard</a>
+    <a href="#">Orders</a>
+    <a href="#">Products</a>
+    <a href="#">Customers</a>
+    <a href="#">Analytics</a>
+    <a href="#" aria-current="page">Settings</a>
+  </nav>
+</header>
+
+<div class="container">
+
+  <aside class="sidebar">
+    <nav class="menu">
+      <a href="#">Dashboard</a>
+      <a href="#">Product Management</a>
+      <a href="#">Order Management</a>
+      <a href="#">Customer Management</a>
+      <a href="#">Messages & Reviews</a>
+      <a href="#">Promotions & Banners</a>
+      <a href="#">Analytics</a>
+      <a class="active" href="#">Settings</a>
+    </nav>
+  </aside>
+
+  <main>
+
+    <h1>Payment Settings</h1>
+
+    <section class="card">
+      <h2>M-PESA Configuration</h2>
+
+      <label>M-PESA Shortcode</label>
+      <input type="text" placeholder="e.g. 123456" />
+
+      <label>Passkey</label>
+      <input type="text" placeholder="Your M-PESA API passkey" />
+
+      <label>Consumer Key</label>
+      <input type="text" placeholder="Consumer Key" />
+
+      <label>Consumer Secret</label>
+      <input type="text" placeholder="Consumer Secret" />
+
+      <label>Callback URL</label>
+      <input type="text" placeholder="https://mngtiappleke.com/api/mpesa/callback" />
+
+      <div class="checkbox">
+        <input type="checkbox" id="sandbox-mode" checked>
+        <label for="sandbox-mode">Enable Sandbox Mode (testing)</label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Payment Options</h2>
+
+      <div class="checkbox">
+        <input type="checkbox" id="enable-mpesa" checked>
+        <label for="enable-mpesa">Enable M-PESA STK Push</label>
+      </div>
+
+      <div class="checkbox">
+        <input type="checkbox" id="enable-paybill">
+        <label for="enable-paybill">Enable Paybill Number Checkout</label>
+      </div>
+    </section>
+
+    <button class="btn">Save Payment Settings</button>
+
+  </main>
+
+</div>
+
+</body>
+</html>
